@@ -15,3 +15,4 @@
 - Resident updates must return a saved row before showing success, so RLS-filtered zero-row updates cannot silently appear saved.
 - Finance uses separate resident-linked records, minimal resident projections, protected finance grants and atomic audited RPCs; never widen clinical staff access or derive financial privileges from editable signup metadata.
 - Financial amounts use integer cents and date-based simple-interest intervals; server-authoritative calculations and idempotent payment allocations prevent client previews or retries from corrupting balances.
+- Keep Asaas operations disabled until a connector is authorized and reconciliation is validated; use pending local invoices and externalReference recovery to prevent duplicate charges on retries.

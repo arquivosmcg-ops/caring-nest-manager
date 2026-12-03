@@ -1,5 +1,14 @@
 # Financeiro
 
+## Asaas — integração aprovada, aguardando conexão
+
+- [x] Preparar campos e estrutura de faturas; operações desativadas enquanto não houver conexão autorizada.
+- [x] Validação CPF/CNPJ com nove testes aprovados.
+- [ ] Cadastro completo do pagador e emissão de teste: bloqueados pela conexão Asaas recusada.
+- [ ] Geração em lote e envio: aguardam conexão e validação da primeira emissão.
+- [ ] Webhook e conciliação: aguardam conexão; validar deduplicação entre confirmado/recebido, retries, saldo real, crédito excedente e caixa fechado antes de habilitar.
+- [ ] Relatórios de conciliação e tarifas: aguardam a integração.
+
 - [x] Criar função Administrador financeiro; acesso exclusivo a ela (aprovada e concedida por administrador) e aos administradores do app.
 - [x] Estrutura de dados, permissões financeiras, auditoria e comprovantes privados.
 - [x] Catálogo e ficha financeira vinculada aos residentes existentes.

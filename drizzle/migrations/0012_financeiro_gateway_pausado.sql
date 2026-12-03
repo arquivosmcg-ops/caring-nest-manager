@@ -1,0 +1,4 @@
+REVOKE ALL ON FUNCTION public.financeiro_fatura_operar(text,jsonb,uuid) FROM PUBLIC, anon, authenticated, service_role;
+REVOKE ALL ON FUNCTION public.financeiro_webhook_processar(text,text,jsonb) FROM PUBLIC, anon, authenticated, service_role;
+COMMENT ON FUNCTION public.financeiro_fatura_operar(text,jsonb,uuid) IS 'DISABLED: awaiting authorized Asaas connection and accounting/security validation before enabling.';
+COMMENT ON FUNCTION public.financeiro_webhook_processar(text,text,jsonb) IS 'DISABLED: awaiting authorized Asaas connection and idempotent reconciliation validation before enabling.';
