@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils";
 import { AlertTriangle, DoorOpen, LogOut, Pencil, Settings, Users } from "lucide-react";
 import {
   GRAUS_PARENTESCO,
+  selecaoProximaVisita,
   type ConfigVisitas,
   type Visita,
   type Visitante,
@@ -169,10 +170,10 @@ function VisitasPage() {
     return termo ? lista.filter((r) => normalizar(r.nome_completo).includes(termo)) : lista;
   }, [buscaResidente, residentes.data]);
 
-  const limpar = () => {
+  const limpar = (continuar = false) => {
     setEditandoVisita(null);
-    setResidentesSel([]);
-    setBuscaResidente("");
+    setResidentesSel(selecaoProximaVisita(residentesSel, continuar));
+    if (!continuar) setBuscaResidente("");
     setNomeVisitante("");
     setDocumento("");
     setGrau("Filho(a)");
@@ -305,7 +306,8 @@ function VisitasPage() {
       qc.invalidateQueries({ queryKey: ["visitas"] });
       qc.invalidateQueries({ queryKey: ["visitantes"] });
       setConfirmarDupla(null);
-      limpar();
+      limpar(true);
+      document.getElementById("nome-visitante")?.focus();
     },
     onError: (e: unknown) => toast.error((e as Error)?.message || "Não foi possível registrar a visita"),
   });
@@ -494,8 +496,8 @@ function VisitasPage() {
 
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-1.5 relative">
-            <Label>Nome do visitante *</Label>
-            <Input value={nomeVisitante} onChange={(e) => setNomeVisitante(e.target.value)} autoComplete="off" />
+            <Label htmlFor="nome-visitante">Nome do visitante *</Label>
+            <Input id="nome-visitante" value={nomeVisitante} onChange={(e) => setNomeVisitante(e.target.value)} autoComplete="off" />
             {!editandoVisita && sugestoes.length > 0 && (
               <div className="absolute z-20 top-full left-0 right-0 mt-1 rounded-md border border-border bg-background shadow-lg">
                 {sugestoes.map((s) => (
@@ -634,7 +636,7 @@ function VisitasPage() {
           <Button onClick={salvarEntrada} disabled={registrar.isPending || corrigir.isPending}>
             {editandoVisita ? "Salvar correções" : "Registrar entrada"}
           </Button>
-          <Button variant="outline" onClick={limpar} disabled={corrigir.isPending}>
+          <Button variant="outline" onClick={() => limpar()} disabled={corrigir.isPending || registrar.isPending}>
             {editandoVisita ? "Cancelar correção" : "Limpar"}
           </Button>
         </div>

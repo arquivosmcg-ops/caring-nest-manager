@@ -3,9 +3,16 @@ export const GRAUS_PARENTESCO = [
   "Cônjuge",
   "Neto(a)",
   "Irmão/Irmã",
+  "Sobrinho(a)",
+  "Genro",
+  "Nora",
   "Amigo(a)",
   "Outro",
 ] as const;
+
+export function selecaoProximaVisita(residentes: string[], continuar: boolean): string[] {
+  return continuar ? [...residentes] : [];
+}
 
 export type Visitante = {
   id: string;

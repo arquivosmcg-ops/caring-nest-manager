@@ -1,5 +1,9 @@
 # Financeiro
 
+## Visitas e recebimentos
+- [ ] Manter residentes selecionados entre entradas consecutivas e adicionar sobrinho, genro e nora.
+- [ ] Incluir Alimento e Uso da Residente, com persistência e verificação.
+
 ## Asaas — integração aprovada, aguardando conexão
 
 - [x] Preparar campos e estrutura de faturas; operações desativadas enquanto não houver conexão autorizada.

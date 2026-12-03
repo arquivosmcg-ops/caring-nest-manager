@@ -92,6 +92,13 @@
       "when": 1796258188051,
       "tag": "0012_financeiro_gateway_pausado",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796258359380,
+      "tag": "0013_recebimentos_alimento_uso_residente",
+      "breakpoints": true
     }
   ]
 }

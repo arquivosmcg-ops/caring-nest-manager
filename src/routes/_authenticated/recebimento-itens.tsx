@@ -11,6 +11,7 @@ import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { usePerfilAtual } from "@/hooks/use-perfil";
+import { exigeRetiradaItem } from "@/lib/recebimento-itens";
 
 export const Route = createFileRoute("/_authenticated/recebimento-itens")({
   head: () => ({
@@ -34,8 +35,8 @@ export const Route = createFileRoute("/_authenticated/recebimento-itens")({
 });
 
 type Origem = "convenio" | "familiar" | "fornecedor" | "correios" | "outro";
-type Categoria = "higiene" | "equipamento" | "material_medico" | "outro";
-type TipoPosse = "aluguel" | "emprestimo" | "consignacao" | "proprio_doacao";
+type Categoria = "higiene" | "equipamento" | "material_medico" | "alimento" | "outro";
+type TipoPosse = "aluguel" | "emprestimo" | "consignacao" | "proprio_doacao" | "uso_residente";
 type StatusPosse = "em_uso" | "retirado";
 type MotivoRetirada = "fim_contrato" | "convenio_solicitou" | "troca_equipamento" | "obito_saida" | "outro";
 
@@ -92,6 +93,7 @@ const CATEGORIAS: { v: Categoria; label: string }[] = [
   { v: "higiene", label: "Higiene pessoal" },
   { v: "equipamento", label: "Equipamento/Mobilidade" },
   { v: "material_medico", label: "Material médico" },
+  { v: "alimento", label: "Alimento" },
   { v: "outro", label: "Outro" },
 ];
 
@@ -100,6 +102,7 @@ const POSSES: { v: TipoPosse; label: string }[] = [
   { v: "emprestimo", label: "Empréstimo" },
   { v: "consignacao", label: "Consignação" },
   { v: "proprio_doacao", label: "Próprio da instituição/Doação" },
+  { v: "uso_residente", label: "Uso da Residente" },
 ];
 
 const MOTIVOS: { v: MotivoRetirada; label: string }[] = [
@@ -110,7 +113,7 @@ const MOTIVOS: { v: MotivoRetirada; label: string }[] = [
   { v: "outro", label: "Outro" },
 ];
 
-const exigeRetirada = (t: TipoPosse) => t !== "proprio_doacao";
+const exigeRetirada = exigeRetiradaItem;
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (

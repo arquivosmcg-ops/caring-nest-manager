@@ -2951,6 +2951,7 @@ export type Database = {
         | "equipamento"
         | "material_medico"
         | "outro"
+        | "alimento"
       forma_entrega_fralda: "familiar" | "fornecedor" | "correios"
       incident_severity: "leve" | "moderado" | "grave"
       motivo_retirada_item:
@@ -2977,6 +2978,7 @@ export type Database = {
         | "emprestimo"
         | "consignacao"
         | "proprio_doacao"
+        | "uso_residente"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -3117,6 +3119,7 @@ export const Constants = {
         "equipamento",
         "material_medico",
         "outro",
+        "alimento",
       ],
       forma_entrega_fralda: ["familiar", "fornecedor", "correios"],
       incident_severity: ["leve", "moderado", "grave"],
@@ -3146,6 +3149,7 @@ export const Constants = {
         "emprestimo",
         "consignacao",
         "proprio_doacao",
+        "uso_residente",
       ],
     },
   },
