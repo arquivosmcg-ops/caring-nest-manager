@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { z } from 'zod';
 
 export const Route = createFileRoute('/api/public/asaas-webhook')({
   server: {
@@ -9,9 +10,9 @@ export const Route = createFileRoute('/api/public/asaas-webhook')({
         if (!esperado || !token || token !== esperado) {
           return new Response('Não autorizado', { status: 401 });
         }
-        let payload: Record<string, unknown>;
+        let payload;
         try {
-          payload = await request.json();
+          payload = z.object({ id: z.string().min(1).max(200), event: z.string().min(1).max(100), payment: z.object({ id: z.string().min(1).max(200) }).passthrough().optional() }).passthrough().parse(await request.json());
         } catch {
           return new Response('Conteúdo inválido', { status: 400 });
         }
@@ -22,7 +23,7 @@ export const Route = createFileRoute('/api/public/asaas-webhook')({
         const { error } = await supabaseAdmin.rpc('financeiro_webhook_processar', {
           _evento_id: eventoId,
           _tipo: tipo,
-          _payload: payload,
+          _payload: JSON.parse(JSON.stringify(payload)),
         });
         if (error) return new Response('Erro ao processar evento', { status: 500 });
         return Response.json({ ok: true });

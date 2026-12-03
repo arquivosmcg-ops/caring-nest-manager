@@ -106,6 +106,7 @@ async function registrarFatura(supabase: SupabaseAutenticado, dados: Record<stri
 }
 
 export const emitirFaturaAsaas = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth])
   .inputValidator((dados: { faturaId: string; cobrancas: string[]; forma: 'boleto' | 'pix' | 'boleto_pix'; vencimento: string; operacao: string }) => dados)
   .handler(async ({ data, context }) => {
     const supabase = context.supabase as unknown as SupabaseAutenticado;
@@ -130,10 +131,10 @@ export const emitirFaturaAsaas = createServerFn({ method: 'POST' })
       cobrancas: data.cobrancas,
     }, data.operacao);
     return { id: data.faturaId, link: emitido.pagamento.invoiceUrl ?? emitido.pagamento.bankSlipUrl ?? '', linha: emitido.linha ?? '', pix: emitido.pix ?? '' };
-  })
-  .middleware([requireSupabaseAuth]);
+  });
 
 export const cancelarFaturaAsaas = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth])
   .inputValidator((dados: { id: string; motivo: string; operacao: string }) => dados)
   .handler(async ({ data, context }) => {
     const supabase = context.supabase as unknown as SupabaseAutenticado;
@@ -146,8 +147,7 @@ export const cancelarFaturaAsaas = createServerFn({ method: 'POST' })
     const { error } = await supabase.rpc('financeiro_fatura_operar', { _acao: 'cancelar', _dados: { id: data.id, motivo: data.motivo }, _operacao: data.operacao });
     if (error) throw new Error(error.message);
     return { ok: true };
-  })
-  .middleware([requireSupabaseAuth]);
+  });
 
 const SITUACAO: Record<string, string> = {
   RECEIVED: 'recebida', CONFIRMED: 'recebida', RECEIVED_IN_CASH: 'recebida',
@@ -155,6 +155,7 @@ const SITUACAO: Record<string, string> = {
 };
 
 export const sincronizarFaturaAsaas = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth])
   .inputValidator((dados: { id: string; operacao: string }) => dados)
   .handler(async ({ data, context }) => {
     const supabase = context.supabase as unknown as SupabaseAutenticado;
@@ -182,10 +183,10 @@ export const sincronizarFaturaAsaas = createServerFn({ method: 'POST' })
     });
     if (error) throw new Error(error.message);
     return { situacao };
-  })
-  .middleware([requireSupabaseAuth]);
+  });
 
 export const gerarFaturasMesAsaas = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth])
   .inputValidator((dados: { mes: string; forma: 'boleto' | 'pix' | 'boleto_pix' }) => dados)
   .handler(async ({ data, context }) => {
     const supabase = context.supabase as unknown as SupabaseAutenticado;
@@ -234,5 +235,4 @@ export const gerarFaturasMesAsaas = createServerFn({ method: 'POST' })
       }
     }
     return { sucessos, falhas };
-  })
-  .middleware([requireSupabaseAuth]);
+  });
