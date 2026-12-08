@@ -2908,30 +2908,18 @@ export type Database = {
         }[]
       }
       redefinir_senha_painel: { Args: { _nova: string }; Returns: boolean }
-      registrar_assinatura:
-        | {
-            Args: {
-              _documento_id: string
-              _documento_ref?: Json
-              _documento_tipo: string
-              _hash: string
-              _metodo?: string
-              _pin?: string
-            }
-            Returns: string
-          }
-        | {
-            Args: {
-              _certificado?: Json
-              _documento_id: string
-              _documento_ref?: Json
-              _documento_tipo: string
-              _hash: string
-              _metodo?: string
-              _pin?: string
-            }
-            Returns: string
-          }
+      registrar_assinatura: {
+        Args: {
+          _certificado?: Json
+          _documento_id: string
+          _documento_ref?: Json
+          _documento_tipo: string
+          _hash: string
+          _metodo?: string
+          _pin?: string
+        }
+        Returns: string
+      }
       tenho_pin_assinatura: {
         Args: Record<PropertyKey, never>
         Returns: boolean
