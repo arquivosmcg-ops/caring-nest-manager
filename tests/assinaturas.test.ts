@@ -31,6 +31,28 @@ describe("Registro de assinaturas", () => {
     expect(resultado).toBe("_certificado");
   });
 
+  it("aceita os tipos de documento clínico enviados pelas telas", () => {
+    const resultado = consulta(`
+      SELECT pg_get_constraintdef(oid)
+      FROM pg_constraint
+      WHERE conrelid = 'public.assinaturas'::regclass
+        AND conname = 'assinaturas_documento_tipo_check'
+    `);
+    for (const tipo of ["sae", "cuidado_diario", "turno", "prescricao_enfermagem_turno", "evolucao_multi", "conduta_medica", "receituario"]) {
+      expect(resultado).toContain(`'${tipo}'::text`);
+    }
+  });
+
+  it("restringe o turno da prescrição de enfermagem à enfermagem", () => {
+    const resultado = consulta(`
+      SELECT pg_get_functiondef(oid)
+      FROM pg_proc
+      WHERE oid = to_regprocedure('${atual}')
+    `);
+    expect(resultado).toContain("IN ('sae','cuidado_diario','turno','prescricao_enfermagem_turno')");
+    expect(resultado).toContain("NOT IN ('enfermeiro','tecnico_enfermagem')");
+  });
+
   it("permite execução pela equipe autenticada, mas não por visitantes", () => {
     const resultado = consulta(`
       SELECT has_function_privilege('authenticated', '${atual}', 'EXECUTE')::text
