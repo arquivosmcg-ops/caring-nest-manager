@@ -1,8 +1,8 @@
 # Financeiro
 
 ## Visitas e recebimentos
-- [ ] Manter residentes selecionados entre entradas consecutivas e adicionar sobrinho, genro e nora.
-- [ ] Incluir Alimento e Uso da Residente, com persistência e verificação.
+- [x] Manter residentes selecionados entre entradas consecutivas e adicionar sobrinho, genro e nora; duas entradas verificadas na tela.
+- [x] Incluir Alimento e Uso da Residente; opções persistentes adicionadas e seleção/retirada verificadas na tela, com quatro testes aprovados.
 
 ## Asaas — integração aprovada, aguardando conexão
 
