@@ -2920,6 +2920,10 @@ export type Database = {
         }
         Returns: string
       }
+      registrar_assinaturas_prescricao_enfermagem_lote: {
+        Args: { _documentos: Json; _metodo?: string; _pin?: string }
+        Returns: string[]
+      }
       tenho_pin_assinatura: {
         Args: Record<PropertyKey, never>
         Returns: boolean

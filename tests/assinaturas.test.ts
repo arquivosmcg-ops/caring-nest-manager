@@ -61,3 +61,54 @@ describe("Registro de assinaturas", () => {
     expect(resultado).toBe("true|false");
   });
 });
+
+describe("Assinatura em lote da prescrição de enfermagem", () => {
+  const funcaoLote =
+    "public.registrar_assinaturas_prescricao_enfermagem_lote(jsonb,text,text)";
+
+  function definicaoLote(): string {
+    return consulta(`
+      SELECT pg_get_functiondef(oid)
+      FROM pg_proc
+      WHERE oid = to_regprocedure('${funcaoLote}')
+    `);
+  }
+
+  it("permite execução pela equipe autenticada, mas não por visitantes", () => {
+    const resultado = consulta(`
+      SELECT has_function_privilege('authenticated', '${funcaoLote}', 'EXECUTE')::text
+        || '|' || has_function_privilege('anon', '${funcaoLote}', 'EXECUTE')::text
+    `);
+    expect(resultado).toBe("true|false");
+  });
+
+  it("restringe o lote a enfermeiros e técnicos de enfermagem", () => {
+    const definicao = definicaoLote();
+    expect(definicao).toContain("categoria_assinatura IN ('enfermeiro', 'tecnico_enfermagem')");
+  });
+
+  it("exige que todos os documentos tenham a mesma data e o mesmo turno", () => {
+    const definicao = definicaoLote();
+    expect(definicao).toContain(
+      "Todos os documentos do lote devem ter a mesma data e o mesmo turno",
+    );
+  });
+
+  it("exige cuidados salvos para cada residente do lote", () => {
+    const definicao = definicaoLote();
+    expect(definicao).toContain("FROM public.registros_cuidados");
+    expect(definicao).toContain("Não há cuidados salvos para uma das residentes do lote");
+  });
+
+  it("não repete uma prescrição que já foi assinada", () => {
+    const definicao = definicaoLote();
+    expect(definicao).toContain("FROM public.assinaturas");
+    expect(definicao).toContain("CONTINUE");
+  });
+
+  it("registra cada documento pela função individual, preservando sua auditoria", () => {
+    const definicao = definicaoLote();
+    expect(definicao).toContain("_id := public.registrar_assinatura(");
+    expect(definicao).toContain("'prescricao_enfermagem_turno'");
+  });
+});

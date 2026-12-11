@@ -1,5 +1,10 @@
 # Financeiro
 
+## Assinatura em lote da enfermagem
+- [ ] Assinar, com uma única confirmação, todos os turnos salvos e pendentes das residentes na data e no turno escolhidos.
+- [ ] Manter uma assinatura e um registro de auditoria por residente, com gravação atômica e testes.
+- [ ] Verificar o fluxo completo pela interface com uma enfermeira de teste.
+
 ## Visitas e recebimentos
 - [x] Manter residentes selecionados entre entradas consecutivas e adicionar sobrinho, genro e nora; duas entradas verificadas na tela.
 - [x] Incluir Alimento e Uso da Residente; opções persistentes adicionadas e seleção/retirada verificadas na tela, com quatro testes aprovados.

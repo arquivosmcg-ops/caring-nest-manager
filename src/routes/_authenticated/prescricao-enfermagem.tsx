@@ -22,6 +22,7 @@ import {
   CarimboAssinatura,
   type CredencialAssinatura,
 } from "@/components/assinatura-dialog";
+import { AssinaturaLotePrescricaoEnfermagem } from "@/components/prescricao-enfermagem-lote";
 import { hashDocumento, carimbo, type Assinatura } from "@/lib/assinatura";
 import {
   DIAGNOSTICOS_ENFERMAGEM,
@@ -495,7 +496,16 @@ function PrescricaoEnfermagemPage() {
             className="w-28"
           />
         </div>
-        <div className="ml-auto flex items-center gap-1 bg-muted rounded-md p-1">
+        <div className="ml-auto">
+          <AssinaturaLotePrescricaoEnfermagem
+            residentes={residentes.data ?? []}
+            data={data}
+            turno={turno}
+            onDataChange={setData}
+            onTurnoChange={setTurno}
+          />
+        </div>
+        <div className="flex items-center gap-1 bg-muted rounded-md p-1">
           <button
             onClick={() => setModo("hoje")}
             className={cn(
