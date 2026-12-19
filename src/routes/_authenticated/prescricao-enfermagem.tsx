@@ -247,8 +247,9 @@ function PrescricaoEnfermagemPage() {
   const turnoAssinado = assinaturaDoTurno(data, turno);
 
   const salvarTurno = useMutation({
-    mutationFn: async (cred: CredencialAssinatura) => {
+    mutationFn: async (cred?: CredencialAssinatura) => {
       if (!residenteId) throw new Error("Selecione um residente");
+      if (!cred && turnoAssinado) throw new Error("Este turno já está assinado");
       const { data: userData } = await supabase.auth.getUser();
       const uid = userData.user?.id;
       if (!uid) throw new Error("Sessão expirada");
@@ -287,6 +288,7 @@ function PrescricaoEnfermagemPage() {
         if (error) throw error;
       }
 
+      if (!cred) return;
       const hash = await hashDocumento({
         tipo: "prescricao_enfermagem_turno",
         residente_id: residenteId,
@@ -310,10 +312,11 @@ function PrescricaoEnfermagemPage() {
       } as never);
       if (erroAss) throw erroAss;
     },
-    onSuccess: () => {
+    onSuccess: (_resultado, cred) => {
       qc.invalidateQueries({ queryKey: ["registros-cuidados"] });
       qc.invalidateQueries({ queryKey: ["assinaturas-presc-enf"] });
-      toast.success("Turno registrado e assinado eletronicamente");
+      qc.invalidateQueries({ queryKey: ["lote-presc-enf-registros"] });
+      toast.success(cred ? "Turno registrado e assinado eletronicamente" : "Cuidados salvos. Você pode preencher outra residente e assinar em lote.");
     },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -648,6 +651,7 @@ function PrescricaoEnfermagemPage() {
                   </p>
                   <Input
                     type="date"
+                    aria-label="Data do turno"
                     value={data}
                     onChange={(e) => setData(e.target.value)}
                     className="w-44"
@@ -753,12 +757,14 @@ function PrescricaoEnfermagemPage() {
                   </div>
                 ) : (
                   <p className="text-xs text-muted-foreground">
-                    Ao salvar, o turno será assinado eletronicamente por{" "}
-                    <strong>{perfil?.fullName ?? "—"}</strong>, substituindo o campo manuscrito
-                    “Assinatura e Carimbo”.
+                    Salve sem assinar para preencher outras residentes e depois use “Assinar turno em lote”.
+                    Ou assine apenas este turno como <strong>{perfil?.fullName ?? "—"}</strong>.
                   </p>
                 )}
-                <div className="flex justify-end">
+                <div className="flex flex-wrap justify-end gap-2">
+                  <Button variant="outline" onClick={() => salvarTurno.mutate(undefined)} disabled={salvarTurno.isPending || !!turnoAssinado}>
+                    <Save className="size-4 mr-1" /> Salvar sem assinar
+                  </Button>
                   <Button onClick={() => setAssinaturaAberta(true)} disabled={salvarTurno.isPending}>
                     <PenLine className="size-4 mr-1" />
                     {salvarTurno.isPending ? "Assinando…" : "Salvar e assinar turno"}

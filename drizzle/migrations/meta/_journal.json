@@ -120,6 +120,13 @@
       "when": 1797018368865,
       "tag": "0016_add_nursing_batch_signatures",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797683654645,
+      "tag": "0017_protect_nursing_batch_signatures",
+      "breakpoints": true
     }
   ]
 }

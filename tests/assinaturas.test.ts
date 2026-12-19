@@ -87,6 +87,18 @@ describe("Assinatura em lote da prescrição de enfermagem", () => {
     expect(definicao).toContain("categoria_assinatura IN ('enfermeiro', 'tecnico_enfermagem')");
   });
 
+  it("exige aprovação e acesso clínico além da categoria de assinatura", () => {
+    const definicao = definicaoLote();
+    expect(definicao).toContain("private.is_staff(_uid)");
+    expect(definicao).toContain("aprovado = true AND status_aprovacao = 'aprovado'");
+  });
+
+  it("serializa lotes simultâneos antes de verificar assinaturas existentes", () => {
+    const definicao = definicaoLote();
+    expect(definicao).toContain("pg_advisory_xact_lock");
+    expect(definicao.indexOf("pg_advisory_xact_lock")).toBeLessThan(definicao.indexOf("FROM public.assinaturas"));
+  });
+
   it("exige que todos os documentos tenham a mesma data e o mesmo turno", () => {
     const definicao = definicaoLote();
     expect(definicao).toContain(

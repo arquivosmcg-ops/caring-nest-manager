@@ -64,18 +64,22 @@ export function AssinaturaLotePrescricaoEnfermagem({
   const qc = useQueryClient();
   const [aberto, setAberto] = useState(false);
   const [assinaturaAberta, setAssinaturaAberta] = useState(false);
+  const [loteConfirmado, setLoteConfirmado] = useState<DocumentoLote[]>([]);
 
   const registros = useQuery({
     queryKey: ["lote-presc-enf-registros", data, turno],
     enabled: aberto,
     queryFn: async () => {
-      const { data: rows, error } = await supabase
-        .from("registros_cuidados")
-        .select("*")
-        .eq("data", data)
-        .eq("turno", turno);
-      if (error) throw error;
-      return (rows ?? []) as unknown as RegistroCuidado[];
+      const todos: RegistroCuidado[] = [];
+      for (;;) {
+        const { data: rows, error } = await supabase
+          .from("registros_cuidados").select("*").eq("data", data).eq("turno", turno)
+          .order("id").range(todos.length, todos.length + 199);
+        if (error) throw error;
+        if (!rows?.length) break;
+        todos.push(...(rows as unknown as RegistroCuidado[]));
+      }
+      return todos;
     },
   });
 
@@ -83,13 +87,16 @@ export function AssinaturaLotePrescricaoEnfermagem({
     queryKey: ["lote-presc-enf-planos"],
     enabled: aberto,
     queryFn: async () => {
-      const { data: rows, error } = await supabase
-        .from("plano_cuidados")
-        .select("*")
-        .eq("ativo", true)
-        .order("numero");
-      if (error) throw error;
-      return (rows ?? []) as unknown as CuidadoPlano[];
+      const todos: CuidadoPlano[] = [];
+      for (;;) {
+        const { data: rows, error } = await supabase
+          .from("plano_cuidados").select("*").eq("ativo", true)
+          .order("numero").order("id").range(todos.length, todos.length + 199);
+        if (error) throw error;
+        if (!rows?.length) break;
+        todos.push(...(rows as unknown as CuidadoPlano[]));
+      }
+      return todos;
     },
   });
 
@@ -158,7 +165,7 @@ export function AssinaturaLotePrescricaoEnfermagem({
   const assinarLote = useMutation({
     mutationFn: async (cred: CredencialAssinatura) => {
       const itens = [];
-      for (const documento of documentos) {
+      for (const documento of loteConfirmado) {
         const hash = await hashDocumento(documento.conteudo);
         const certificado = cred.assinarCertificado
           ? await cred.assinarCertificado(hash)
@@ -166,7 +173,7 @@ export function AssinaturaLotePrescricaoEnfermagem({
         itens.push({
           documento_id: documento.residenteId,
           hash,
-          documento_ref: { residente_id: documento.residenteId, data, turno },
+          documento_ref: { residente_id: documento.residenteId, data: documento.conteudo.data, turno: documento.conteudo.turno },
           certificado,
         });
       }
@@ -199,7 +206,7 @@ export function AssinaturaLotePrescricaoEnfermagem({
     onError: (error: Error) => toast.error(error.message),
   });
 
-  const carregando = registros.isLoading || planos.isLoading || assinaturas.isLoading;
+  const carregando = registros.isFetching || planos.isFetching || assinaturas.isFetching;
   const erro = registros.error || planos.error || assinaturas.error;
 
   return (
@@ -224,6 +231,7 @@ export function AssinaturaLotePrescricaoEnfermagem({
                 Data
               </p>
               <Input
+                aria-label="Data do lote"
                 type="date"
                 value={data}
                 onChange={(event) => onDataChange(event.target.value)}
@@ -302,6 +310,7 @@ export function AssinaturaLotePrescricaoEnfermagem({
               <div className="flex justify-end">
                 <Button
                   onClick={() => {
+                    setLoteConfirmado(documentos);
                     setAberto(false);
                     setAssinaturaAberta(true);
                   }}
@@ -321,7 +330,7 @@ export function AssinaturaLotePrescricaoEnfermagem({
       <AssinaturaDialog
         open={assinaturaAberta}
         onOpenChange={setAssinaturaAberta}
-        titulo={`Assinar ${documentos.length} ${documentos.length === 1 ? "documento" : "documentos"}`}
+        titulo={`Assinar ${loteConfirmado.length} ${loteConfirmado.length === 1 ? "documento" : "documentos"}`}
         descricao={`Confirme sua identidade para assinar todas as prescrições de ${new Date(`${data}T00:00:00`).toLocaleDateString("pt-BR")} — ${TURNO_LABEL[turno]}.`}
         onConfirmar={async (cred) => {
           await assinarLote.mutateAsync(cred);
