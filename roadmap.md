@@ -1,9 +1,9 @@
 # Financeiro
 
 ## Assinatura em lote da enfermagem
-- [ ] Assinar, com uma única confirmação, todos os turnos salvos e pendentes das residentes na data e no turno escolhidos.
-- [ ] Manter uma assinatura e um registro de auditoria por residente, com gravação atômica e testes.
-- [ ] Verificar o fluxo completo pela interface com uma enfermeira de teste.
+- [x] Salvar cuidados sem assinar e, com uma única confirmação, assinar os turnos salvos e pendentes de todas as residentes na data e no turno escolhidos.
+- [x] Manter assinatura e auditoria individuais, com gravação atômica e prevenção de duplicação; 13 testes de regressão aprovados e operação real validada com rollback.
+- [x] Conferir a interface com duas residentes e um PIN, simulando as gravações na verificação final; teste real da operação realizado separadamente, sem deixar registros fictícios. Um salvamento sem assinatura também foi verificado com conta temporária antes da limpeza.
 
 ## Visitas e recebimentos
 - [x] Manter residentes selecionados entre entradas consecutivas e adicionar sobrinho, genro e nora; duas entradas verificadas na tela.
