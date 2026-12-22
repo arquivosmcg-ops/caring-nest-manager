@@ -1,3 +1,7 @@
+# Limpeza geral solicitada
+- [ ] Gerar e conferir um PDF com todas as entradas de fraldas e visitas antes da exclusão.
+- [ ] Apagar todos os cadastros, registros, contas e arquivos, restaurando apenas os parâmetros técnicos necessários para um novo começo.
+
 # Financeiro
 
 ## Assinatura em lote da enfermagem
