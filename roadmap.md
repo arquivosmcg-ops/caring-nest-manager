@@ -1,6 +1,7 @@
 # Limpeza geral solicitada
-- [ ] Gerar e conferir um PDF com todas as entradas de fraldas e visitas antes da exclusão.
-- [ ] Apagar todos os cadastros, registros, contas e arquivos, restaurando apenas os parâmetros técnicos necessários para um novo começo.
+- [x] Gerar e conferir o PDF de 166 páginas com 80 recebimentos, 91 itens e 573 visitas; salvo em Files antes da exclusão.
+- [x] Apagar todos os cadastros, registros e contas; verificação confirmou todas as tabelas operacionais e sessões vazias, mantendo apenas parâmetros técnicos e categorias fixas.
+- [ ] Excluir 87 fotos ainda no armazenamento: exige ação da proprietária em More → Storage, pois não há ferramenta de exclusão física de arquivos disponível nesta sessão.
 
 # Financeiro
 

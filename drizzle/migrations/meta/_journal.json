@@ -134,6 +134,20 @@
       "when": 1797987721659,
       "tag": "0018_prepare_one_time_data_cleanup",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797987807716,
+      "tag": "0019_adjust_one_time_cleanup_audit",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797987837773,
+      "tag": "0020_remove_one_time_cleanup_operation",
+      "breakpoints": true
     }
   ]
 }

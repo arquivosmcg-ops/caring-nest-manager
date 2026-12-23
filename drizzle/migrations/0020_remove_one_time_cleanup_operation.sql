@@ -1,0 +1,1 @@
+DROP FUNCTION private.limpar_implantacao_20261222();
